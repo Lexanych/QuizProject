@@ -1,105 +1,50 @@
 
-from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib.auth.decorators import login_required
-from django.contrib import messages
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView, CreateView, View
+from django.shortcuts import redirect, render
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login, logout
+from django.urls import reverse_lazy
+from django.contrib.auth.views import LoginView, LogoutView
 
 from .models import Quiz
 
 
-class TaskListView(ListView):
+# Список усіх тестів
+class QuizListView(ListView):
     model = Quiz
-    template_name = "task_list.html"
-    context_object_name = "task_list"
+    template_name = 'quizlist.html'
+    context_object_name = 'quizs'
 
 
-def event_list(request):
-    quiz = Quiz.objects.all().order_by("date")
-    return render(request, "quizs/quiz_list.html", {"quiz": quiz})
+# Детальна інформація про тест
+class QuizDetailView(DetailView):
+    model = Quiz
+    template_name = 'quizdetail.html'
+    context_object_name = 'quiz'
 
 
-@login_required
-def quiz_create(request):
-    if request.method == "POST":
-        title = request.POST.get("title", "").strip()
-        description = request.POST.get("description", "").strip()
-        date = request.POST.get("date", "").strip()
-        location = request.POST.get("location", "").strip()
+# Реєстрація користувача
+class RegisterView(CreateView):
+    form_class = UserCreationForm
+    template_name = 'register.html'
+    success_url = reverse_lazy('quiz:quiz_list')
 
-        if title and description and date and location:
-            Quiz.objects.create(
-                title=title,
-                description=description,
-                date=date,
-                location=location,
-                author=request.user,
-            )
-            messages.success(request, "Подію створено!")
-            return redirect("events:event_list")
-
-        messages.error(request, "Заповни всі поля.")
-
-    return render(request, "events/event_form.html")
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        login(self.request, self.object)
+        return response
 
 
-def event_detail(request, pk):
-    event = get_object_or_404(Quiz, pk=pk)
-    return render(request, "events/event_detail.html", {"event": event})
+# Авторизація користувача
+class UserLoginView(LoginView):
+    template_name = 'login.html'
+    authentication_form = AuthenticationForm
+    redirect_authenticated_user = True
+
+    def get_success_url(self):
+        return reverse_lazy('quiz:quiz_list')
 
 
-@login_required
-def event_update(request, pk):
-    event = get_object_or_404(Quiz, pk=pk, author=request.user)
-
-    if request.method == "POST":
-        title = request.POST.get("title", "").strip()
-        description = request.POST.get("description", "").strip()
-        date = request.POST.get("date", "").strip()
-        location = request.POST.get("location", "").strip()
-
-        if title and description and date and location:
-            event.title = title
-            event.description = description
-            event.date = date
-            event.location = location
-            event.save()
-            messages.success(request, "Подію оновлено!")
-            return redirect("events:event_detail", pk=event.pk)
-
-        messages.error(request, "Заповни всі поля.")
-
-    return render(request, "events/event_form.html", {"event": event})
-
-
-@login_required
-def event_delete(request, pk):
-    event = get_object_or_404(Quiz, pk=pk, author=request.user)
-
-    if request.method == "POST":
-        event.delete()
-        messages.success(request, "Подію видалено!")
-        return redirect("events:event_list")
-
-    return render(request, "events/event_confirm_delete.html", {"event": event})
-
-
-@login_required
-def event_join(request, pk):
-    event = get_object_or_404(Quiz, pk=pk)
-
-    if request.method == "POST":
-        event.participants.add(request.user)
-        messages.success(request, "Ти приєднався до події!")
-
-    return redirect("events:event_detail", pk=event.pk)
-
-
-@login_required
-def event_leave(request, pk):
-    event = get_object_or_404(Quiz, pk=pk)
-
-    if request.method == "POST":
-        event.participants.remove(request.user)
-        messages.success(request, "Ти скасував участь у події.")
-
-    return redirect("events:event_detail", pk=event.pk)
+# Вихід із системи
+class UserLogoutView(LogoutView):
+    next_page = reverse_lazy('quiz:quiz_list')

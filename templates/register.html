@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+{%block title%} Реєстрація в блозі{% endblock %}
+{%block content%}
+<h1>Реєстрація</h1>
+<form method = 'post'>
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class = "btn btn-primary">Зареєструватися</button>
+</form>
+<p>Уже маєте аккаунт? <a href="% url 'quiz:login' %">Увійти</a></p>
+{%endblock%}

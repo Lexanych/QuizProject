@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Усі публікації — вікторини{% endblock %}
+
+{% block content %}
+    <h1>Останні записи</h1>
+
+    <ul class="quiz-group">
+        {% for quiz in quizs %}
+            <li class="quiz-group-item">A second item"></li>
+                <h2>
+                    <a href="{% url 'quiz:quiz_detail'quiz.pk %}">{{ quiz.title }}</a>
+                </h2>
+                <small>Опубліковано: {{ quiz.created_at|date:"d.m.Y H:i" }}</small>
+            </li>
+        {% empty %}
+            <li class="quiz-group-item">Вікторин поки що немає.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

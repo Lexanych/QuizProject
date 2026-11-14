@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ quiz.title }} — Деталі поста{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'quiz:quiz_list' %}">← Назад до профіля</a></p>
+
+    <article>
+        <h1>{{ quiz.title }}</h1>
+        <p><small>Дата публікації: {{ quiz.created_at|date:"d.m.Y H:i" }}</small></p>
+        <hr>
+
+        <div>
+            {{ quiz.content|linebreaks }}
+        </div>
+    </article>
+{% endblock %}

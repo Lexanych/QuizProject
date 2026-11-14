@@ -2,6 +2,8 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+from QuizProject import Quiz
+
 
 class Quiz(models.Model):
     title = models.CharField(
@@ -44,3 +46,20 @@ class Quiz(models.Model):
 
     def __str__(self):
         return self.title
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    nickname = models.CharField()
+    first_name = models.CharField()
+    date_of_birth = models.DateField()
+
+
+class Profile(models.Model):
+    avatar = models.ImageField(upload_to="ava_profile/", blank=True, null=True)
+    bio = models.TextField(max_length=200, blank=True, null=True)
+    country = models.CharField()
+    user = models.OneToOneField(User,on_delete=models.CASCADE,)
+
+class Like(models.Model):
+    post = models.OneToOneField(Quiz, on_delete=models.CASCADE,)
+
