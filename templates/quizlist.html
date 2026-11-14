@@ -9,7 +9,7 @@
         {% for quiz in quizs %}
             <li class="quiz-group-item">A second item"></li>
                 <h2>
-                    <a href="{% url 'quiz:quiz_detail'quiz.pk %}">{{ quiz.title }}</a>
+                    <a href="{% url 'quiz:quiz_detail' quiz.pk %}">{{ quiz.title }}</a>
                 </h2>
                 <small>Опубліковано: {{ quiz.created_at|date:"d.m.Y H:i" }}</small>
             </li>

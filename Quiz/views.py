@@ -13,7 +13,7 @@ from .models import Quiz
 class QuizListView(ListView):
     model = Quiz
     template_name = 'quizlist.html'
-    context_object_name = 'quizs'
+    context_object_name = 'quiz'
 
 
 # Детальна інформація про тест

@@ -2,7 +2,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-from QuizProject import Quiz
 
 
 class Quiz(models.Model):
@@ -40,7 +39,7 @@ class Quiz(models.Model):
     )
 
     class Meta:
-        ordering = ["user", "quiz"]
+        ordering = ["-date"]
         verbose_name = "Вікторина"
         verbose_name_plural = "Вікторина"
 
