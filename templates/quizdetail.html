@@ -1,18 +1,74 @@
+{% extends "base.html" %}\n{% load quiz_extras %}
 
-{% extends 'base.html' %}
-
-{% block title %}{{ quiz.title }} — Деталі поста{% endblock %}
+{% block title %}{{ quiz.title }} — Вікторина{% endblock %}
 
 {% block content %}
-    <p><a href="{% url 'quiz:quiz_list' %}">← Назад до профіля</a></p>
+<div class="container py-5" style="max-width: 900px;">
+    <p><a href="{% url 'quiz:quiz_list' %}" class="text-decoration-none">← Усі вікторини</a></p>
+    <div class="mb-4">
+        <span class="badge text-bg-info mb-2">{{ quiz.text }}</span>
+        <h1 class="fw-bold">{{ quiz.title }}</h1>
+        <p class="text-muted">{{ quiz.description }}</p>
+        <p class="small text-muted">{{ quiz.questions.count }} запитань</p>
+    </div>
 
-    <article>
-        <h1>{{ quiz.title }}</h1>
-        <p><small>Дата публікації: {{ quiz.created_at|date:"d.m.Y H:i" }}</small></p>
-        <hr>
+    {% if error %}
+        <div class="alert alert-warning">{{ error }}</div>
+    {% endif %}
 
-        <div>
-            {{ quiz.content|linebreaks }}
+    {% if result %}
+        <div class="alert alert-success">
+            <h2 class="h4 mb-1">Твій результат: {{ result.score }} з {{ result.total }}</h2>
+            <p class="mb-0">Правильних відповідей: {{ result.score }} із {{ result.total }}.</p>
         </div>
-    </article>
+    {% endif %}
+
+    {% with questions=quiz.questions.all %}
+    {% if questions %}
+        <form method="post">
+            {% csrf_token %}
+            {% for question in questions %}
+                <section class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="h5 mb-3">{{ forloop.counter }}. {{ question.text }}</h2>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="question_{{ question.pk }}" id="q{{ question.pk }}A" value="A" {% if answers|get_item:question.pk == "A" %}checked{% endif %} {% if result %}disabled{% endif %}>
+                            <label class="form-check-label" for="q{{ question.pk }}A">{{ question.option_a }}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="question_{{ question.pk }}" id="q{{ question.pk }}B" value="B" {% if answers|get_item:question.pk == "B" %}checked{% endif %} {% if result %}disabled{% endif %}>
+                            <label class="form-check-label" for="q{{ question.pk }}B">{{ question.option_b }}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="question_{{ question.pk }}" id="q{{ question.pk }}C" value="C" {% if answers|get_item:question.pk == "C" %}checked{% endif %} {% if result %}disabled{% endif %}>
+                            <label class="form-check-label" for="q{{ question.pk }}C">{{ question.option_c }}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="question_{{ question.pk }}" id="q{{ question.pk }}D" value="D" {% if answers|get_item:question.pk == "D" %}checked{% endif %} {% if result %}disabled{% endif %}>
+                            <label class="form-check-label" for="q{{ question.pk }}D">{{ question.option_d }}</label>
+                        </div>
+                        {% if result %}
+                            <div class="mt-3 small">
+                                {% if answers|get_item:question.pk == question.correct_answer %}
+                                    <span class="text-success fw-semibold">Правильно!</span>
+                                {% else %}
+                                    <span class="text-danger fw-semibold">Правильна відповідь: {{ question.get_correct_answer_display }}.</span>
+                                {% endif %}
+                                {% if question.explanation %}<p class="text-muted mt-1 mb-0">{{ question.explanation }}</p>{% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+            {% endfor %}
+            {% if not result %}
+                <button class="btn btn-primary btn-lg" type="submit">Завершити вікторину</button>
+            {% else %}
+                <a class="btn btn-outline-primary" href="{% url 'quiz:quiz_detail' quiz.pk %}">Пройти ще раз</a>
+            {% endif %}
+        </form>
+    {% else %}
+        <div class="alert alert-info">У цій вікторині поки немає запитань.</div>
+    {% endif %}
+    {% endwith %}
+</div>
 {% endblock %}
