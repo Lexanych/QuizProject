@@ -5,7 +5,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login
 from django.urls import reverse_lazy
 from django.contrib.auth.views import LoginView, LogoutView
-from django.db.models import Count
+from django.db.models import Count, Exists, OuterRef, Value, BooleanField
 
 from .models import Quiz, QuizAttempt
 
@@ -16,10 +16,20 @@ class QuizListView(ListView):
     context_object_name = "quizzes"
 
     def get_queryset(self):
-        return (Quiz.objects.filter(is_published=True)
-                .select_related("author")
-                .prefetch_related("questions")
-                .annotate(attempt_count=Count("attempts")))
+        queryset = (Quiz.objects.filter(is_published=True)
+                    .select_related("author")
+                    .prefetch_related("questions")
+                    .annotate(attempt_count=Count("attempts")))
+        if self.request.user.is_authenticated:
+            user_attempts = QuizAttempt.objects.filter(
+                quiz_id=OuterRef("pk"), user=self.request.user
+            )
+            queryset = queryset.annotate(has_passed=Exists(user_attempts))
+        else:
+            queryset = queryset.annotate(
+                has_passed=Value(False, output_field=BooleanField())
+            )
+        return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
