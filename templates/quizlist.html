@@ -1,39 +1,29 @@
 {% extends "base.html" %}
-
-{% block title %}Вікторини{% endblock %}
-
+{% block title %}Огляд — Quizly{% endblock %}
 {% block content %}
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="fw-bold">Вікторини</h1>
-            <p class="text-muted mb-0">Обери вікторину та перевір свої знання.</p>
-        </div>
-        {% if user.is_staff %}
-            <a class="btn btn-primary" href="{% url 'admin:Quiz_quiz_add' %}">Додати вікторину</a>
-        {% endif %}
-    </div>
-
-    <div class="row g-4">
-        {% for item in quizs %}
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <span class="badge text-bg-info align-self-start mb-2">{{ item.text }}</span>
-                        <h2 class="h4">{{ item.title }}</h2>
-                        <p class="text-muted">{{ item.description|truncatewords:24 }}</p>
-                        <div class="small text-muted mb-3">
-                            {{ item.questions.count }} запитань · {{ item.date|date:"d.m.Y" }}
-                        </div>
-                        <a class="btn btn-primary mt-auto" href="{% url 'quiz:quiz_detail' item.pk %}">Пройти вікторину</a>
-                    </div>
-                </div>
-            </div>
-        {% empty %}
-            <div class="col-12">
-                <div class="alert alert-secondary">Вікторин поки немає. Додай першу через Django Admin.</div>
-            </div>
-        {% endfor %}
-    </div>
-</div>
+<section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЯ НАВЧАЛЬНА ПЛАТФОРМА</div><h1>Відкривай нове.<br><span>Перевіряй себе.</span></h1><p class="lead">Обирай цікаві теми, проходь вікторини та відстежуй власний прогрес.</p><a class="button" href="#catalog">Знайти вікторину <span>→</span></a></div><div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-card card-back"><span>✦</span><small>ТВОЇ ЗНАННЯ</small><strong>∞</strong></div><div class="hero-card card-front"><div class="hero-card-top"><span class="mini-mark">Q</span><span class="live-pill">● ГОТОВИЙ?</span></div><div class="hero-question">Наскільки добре ти знаєш світ?</div><div class="answer-line"><i></i><span></span></div><div class="answer-line short"><i></i><span></span></div><div class="answer-line"><i></i><span></span></div><div class="hero-spark">✦</div></div><div class="floating-bubble bubble-one">✓</div><div class="floating-bubble bubble-two">✧</div></div></section>
+<section class="stats-grid" id="my-progress">
+  <article class="stat-card"><div class="stat-icon orange-icon">▦</div><div><span>Доступно вікторин</span><strong>{{ quizzes|length }}</strong></div><small class="stat-note">для проходження</small></article>
+  <article class="stat-card"><div class="stat-icon purple-icon">◷</div><div><span>Мої проходження</span><strong>{{ my_attempts }}</strong></div><small class="stat-note">усіх спроб</small></article>
+  <article class="stat-card"><div class="stat-icon green-icon">✦</div><div><span>Пройдено тестів</span><strong>{{ my_completed }}</strong></div><small class="stat-note">унікальних вікторин</small></article>
+</section>
+<section class="catalog-section" id="catalog"><div class="section-heading"><div><div class="eyebrow">ТВОЯ НАСТУПНА ЦІЛЬ</div><h2>Обирай вікторину</h2><p>Знайди тему, яка тобі до душі.</p></div>{% if user.is_staff %}<a class="button button-outline" href="/admin/Quiz/quiz/add/">＋ Додати вікторину</a>{% endif %}</div>
+  <div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="quizSearch" type="search" placeholder="Пошук вікторин..."></label><div class="filter-chips"><button class="chip selected" data-filter="all">Усі</button><button class="chip" data-filter="popular">Популярні</button><button class="chip" data-filter="new">Нові</button></div></div>
+  <div class="quiz-grid" id="quizGrid">
+  {% for item in quizzes %}
+    <article class="quiz-card" data-title="{{ item.title|lower }} {{ item.description|lower }} {{ item.text|lower }}" data-popular="{{ item.attempt_count|default:0 }}" data-date="{{ item.date|date:'Ymd' }}">
+      <div class="quiz-cover cover-{{ forloop.counter|divisibleby:4|yesno:'four,' }}{% cycle ' cover-orange' ' cover-violet' ' cover-blue' ' cover-green' %}"><span class="cover-symbol">{% cycle '✳' '◈' '✦' '▤' %}</span><span class="cover-index">QUIZ / {{ forloop.counter|stringformat:'02d' }}</span><span class="cover-decoration">{% cycle '✧' '◎' '✳' '◇' %}</span></div>
+      <div class="quiz-card-body"><div class="card-meta"><span class="category-tag">{{ item.text|default:'Загальна тема' }}</span><span class="duration">◷ {{ item.time|time:'H:i' }}</span></div><h3>{{ item.title }}</h3><p>{{ item.description|truncatewords:17 }}</p><div class="quiz-card-bottom"><div class="quiz-details"><span>▦ {{ item.questions.count }} запитань</span><span>♧ {{ item.attempt_count }} спроб</span></div><a class="round-arrow" href="{% url 'quiz:quiz_detail' item.pk %}" aria-label="Відкрити вікторину">↗</a></div></div>
+    </article>
+  {% empty %}
+    <div class="empty-state"><div class="empty-icon">✦</div><h3>Поки що тут тихо</h3><p>Опублікованих вікторин ще немає. Додай першу через панель адміністратора Django.</p>{% if user.is_staff %}<a class="button" href="/admin/Quiz/quiz/add/">Створити вікторину</a>{% endif %}</div>
+  {% endfor %}
+  </div><p class="no-results" id="noResults" hidden>За цим запитом нічого не знайдено. Спробуй інші слова.</p>
+</section>
 {% endblock %}
+{% block scripts %}<script>
+(() => { const search=document.getElementById('quizSearch'); const cards=[...document.querySelectorAll('.quiz-card')]; const chips=[...document.querySelectorAll('.chip')]; const empty=document.getElementById('noResults'); let filter='all';
+function apply(){const q=(search?.value||'').toLowerCase().trim();let visible=0;const sorted=[...cards].sort((a,b)=>filter==='popular'?Number(b.dataset.popular)-Number(a.dataset.popular):filter==='new'?Number(b.dataset.date)-Number(a.dataset.date):0);const grid=document.getElementById('quizGrid');sorted.forEach(card=>{grid.appendChild(card);card.hidden=!card.dataset.title.includes(q);if(!card.hidden)visible++;});if(empty)empty.hidden=visible!==0;}
+search?.addEventListener('input',apply);chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.remove('selected'));chip.classList.add('selected');filter=chip.dataset.filter;apply();}));
+})();
+</script>{% endblock %}

@@ -1,10 +1,11 @@
-from django.views.generic import ListView, DetailView, CreateView
-from django.shortcuts import redirect, render, get_object_or_404
+from django.views.generic import ListView, DetailView, CreateView, TemplateView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import render
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login
 from django.urls import reverse_lazy
 from django.contrib.auth.views import LoginView, LogoutView
-from django.utils import timezone
+from django.db.models import Count
 
 from .models import Quiz, QuizAttempt
 
@@ -12,10 +13,25 @@ from .models import Quiz, QuizAttempt
 class QuizListView(ListView):
     model = Quiz
     template_name = "quizlist.html"
-    context_object_name = "quiz"
+    context_object_name = "quizzes"
 
     def get_queryset(self):
-        return Quiz.objects.filter(is_published=True).prefetch_related("questions")
+        return (Quiz.objects.filter(is_published=True)
+                .select_related("author")
+                .prefetch_related("questions")
+                .annotate(attempt_count=Count("attempts")))
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["categories"] = sorted({q.text for q in context["quizzes"] if q.text})
+        if self.request.user.is_authenticated:
+            context["my_attempts"] = QuizAttempt.objects.filter(user=self.request.user).count()
+            context["my_completed"] = QuizAttempt.objects.filter(user=self.request.user).values("quiz").distinct().count()
+        else:
+            context["my_attempts"] = 0
+            context["my_completed"] = 0
+        context["total_questions"] = sum(q.questions.count() for q in context["quizzes"])
+        return context
 
 
 class QuizDetailView(DetailView):
@@ -24,7 +40,7 @@ class QuizDetailView(DetailView):
     context_object_name = "quiz"
 
     def get_queryset(self):
-        return Quiz.objects.filter(is_published=True).prefetch_related("questions")
+        return Quiz.objects.filter(is_published=True).select_related("author").prefetch_related("questions")
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
@@ -81,3 +97,17 @@ class UserLoginView(LoginView):
 
 class UserLogoutView(LogoutView):
     next_page = reverse_lazy("quiz:quiz_list")
+
+
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = "profile.html"
+    login_url = reverse_lazy("quiz:login")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        attempts = QuizAttempt.objects.filter(user=self.request.user).select_related("quiz")
+        context["recent_attempts"] = attempts[:10]
+        context["attempts_count"] = attempts.count()
+        context["completed_count"] = attempts.values("quiz").distinct().count()
+        context["average_score"] = round(sum((a.score / a.total * 100) for a in attempts if a.total) / attempts.count()) if attempts.exists() else 0
+        return context

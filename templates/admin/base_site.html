@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ title }} | Quizly Admin{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/quizly_admin.css' %}">
+{% endblock %}
+{% block branding %}
+  <div class="quizly-brand">
+    <a href="{% url 'admin:index' %}" class="quizly-brand-mark">Q</a>
+    <div>
+      <h1 id="site-name"><a href="{% url 'admin:index' %}">Quizly <span>Studio</span></a></h1>
+      <p>Панель керування вікторинами</p>
+    </div>
+  </div>
+{% endblock %}
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,1339 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 9001,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$d3c79cd870cd9d2d$ASSKtXKMxUKG0goAFftDX4M3P4Z5AvpnLfBxq2opq6M=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "quiz_admin",
+      "first_name": "Олександр",
+      "last_name": "Тестовий",
+      "email": "quiz_admin@example.test",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9002,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$a94b71c817347914$HfixOpECLNFjzm9ylwLN3e6KjW61jiKNYuS+f+pee88=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "maria_student",
+      "first_name": "Марія",
+      "last_name": "Коваленко",
+      "email": "maria@example.test",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9003,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$66cd2ca1adb13c90$irbG6TMfkBQaQiZEBgB8iU+4/NoYoQtL7jqJ5qr/eNc=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "andrii_student",
+      "first_name": "Андрій",
+      "last_name": "Шевченко",
+      "email": "andrii@example.test",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9004,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$9a557fed05315d44$YnGCwD13ql6ymD3syxNkT5S6qbq6Zlad9o3JzpaCgCk=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sofia_student",
+      "first_name": "Софія",
+      "last_name": "Мельник",
+      "email": "sofia@example.test",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9005,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$dc2f57cf104ef19b$JrKMkCyTupYH1UW7h7j8w5OXNtip7AzLA3xG1sV5Gec=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "danylo_student",
+      "first_name": "Данило",
+      "last_name": "Бондар",
+      "email": "danylo@example.test",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9101,
+    "fields": {
+      "title": "Історія України: від Русі до незалежності",
+      "description": "Основні події та постаті української історії.",
+      "date": "2026-12-02",
+      "time": "00:15:00",
+      "text": "Історія",
+      "author": 9001,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-02T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10001,
+    "fields": {
+      "quiz": 9101,
+      "text": "Яке місто було столицею Русі за князювання Ярослава Мудрого?",
+      "option_a": "Чернігів",
+      "option_b": "Київ",
+      "option_c": "Переяслав",
+      "option_d": "Галич",
+      "correct_answer": "B",
+      "explanation": "Київ був політичним і культурним центром Русі.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10002,
+    "fields": {
+      "quiz": 9101,
+      "text": "У якому році відбулася Люблінська унія?",
+      "option_a": "1385",
+      "option_b": "1410",
+      "option_c": "1569",
+      "option_d": "1596",
+      "correct_answer": "C",
+      "explanation": "Люблінську унію уклали 1569 року.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10003,
+    "fields": {
+      "quiz": 9101,
+      "text": "Хто очолив Національно-визвольну війну середини XVII століття?",
+      "option_a": "Іван Мазепа",
+      "option_b": "Петро Дорошенко",
+      "option_c": "Богдан Хмельницький",
+      "option_d": "Пилип Орлик",
+      "correct_answer": "C",
+      "explanation": "Повстання 1648 року очолив Богдан Хмельницький.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10004,
+    "fields": {
+      "quiz": 9101,
+      "text": "Коли було ухвалено Конституцію України?",
+      "option_a": "1991",
+      "option_b": "1994",
+      "option_c": "1996",
+      "option_d": "2004",
+      "correct_answer": "C",
+      "explanation": "Конституцію ухвалили 28 червня 1996 року.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10005,
+    "fields": {
+      "quiz": 9101,
+      "text": "Який документ проголосив незалежність України?",
+      "option_a": "Універсал Центральної Ради",
+      "option_b": "Акт проголошення незалежності України",
+      "option_c": "Берестейський мир",
+      "option_d": "Декларація про державний суверенітет",
+      "correct_answer": "B",
+      "explanation": "Акт проголошення незалежності ухвалили 24 серпня 1991 року.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9102,
+    "fields": {
+      "title": "Географія Європи",
+      "description": "Країни, столиці, річки та природні об'єкти Європи.",
+      "date": "2026-12-03",
+      "time": "00:15:00",
+      "text": "Географія",
+      "author": 9002,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-03T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10011,
+    "fields": {
+      "quiz": 9102,
+      "text": "Яка річка протікає через Будапешт?",
+      "option_a": "Рейн",
+      "option_b": "Дунай",
+      "option_c": "Сена",
+      "option_d": "Вісла",
+      "correct_answer": "B",
+      "explanation": "Дунай проходить через столицю Угорщини.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10012,
+    "fields": {
+      "quiz": 9102,
+      "text": "Яка країна має столицю Любляна?",
+      "option_a": "Словаччина",
+      "option_b": "Хорватія",
+      "option_c": "Словенія",
+      "option_d": "Сербія",
+      "correct_answer": "C",
+      "explanation": "Любляна — столиця Словенії.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10013,
+    "fields": {
+      "quiz": 9102,
+      "text": "Яке море омиває узбережжя Болгарії?",
+      "option_a": "Балтійське",
+      "option_b": "Чорне",
+      "option_c": "Північне",
+      "option_d": "Адриатичне",
+      "correct_answer": "B",
+      "explanation": "Болгарія має вихід до Чорного моря.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10014,
+    "fields": {
+      "quiz": 9102,
+      "text": "Яка з цих країн не має виходу до моря?",
+      "option_a": "Португалія",
+      "option_b": "Норвегія",
+      "option_c": "Австрія",
+      "option_d": "Греція",
+      "correct_answer": "C",
+      "explanation": "Австрія є державою без морського узбережжя.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10015,
+    "fields": {
+      "quiz": 9102,
+      "text": "Яка найвища гірська система Європи?",
+      "option_a": "Карпати",
+      "option_b": "Альпи",
+      "option_c": "Піренеї",
+      "option_d": "Апенніни",
+      "correct_answer": "B",
+      "explanation": "Альпи містять найвищі вершини Європи поза Кавказом.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9103,
+    "fields": {
+      "title": "Основи програмування Python",
+      "description": "Змінні, типи даних, умови та цикли Python.",
+      "date": "2026-12-04",
+      "time": "00:15:00",
+      "text": "Програмування",
+      "author": 9003,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-04T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10021,
+    "fields": {
+      "quiz": 9103,
+      "text": "Який тип даних має значення 3.14?",
+      "option_a": "int",
+      "option_b": "str",
+      "option_c": "float",
+      "option_d": "bool",
+      "correct_answer": "C",
+      "explanation": "Дробові числа у Python зазвичай мають тип float.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10022,
+    "fields": {
+      "quiz": 9103,
+      "text": "Який оператор використовується для перевірки рівності?",
+      "option_a": "=",
+      "option_b": "==",
+      "option_c": ":=",
+      "option_d": "!=",
+      "correct_answer": "B",
+      "explanation": "Оператор == порівнює два значення.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10023,
+    "fields": {
+      "quiz": 9103,
+      "text": "Що повертає len('Python')?",
+      "option_a": "5",
+      "option_b": "6",
+      "option_c": "7",
+      "option_d": "Помилку",
+      "correct_answer": "B",
+      "explanation": "У слові Python шість символів.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10024,
+    "fields": {
+      "quiz": 9103,
+      "text": "Яке ключове слово створює функцію?",
+      "option_a": "func",
+      "option_b": "define",
+      "option_c": "def",
+      "option_d": "function",
+      "correct_answer": "C",
+      "explanation": "Функції в Python оголошують через def.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10025,
+    "fields": {
+      "quiz": 9103,
+      "text": "Який цикл перебирає елементи послідовності?",
+      "option_a": "if",
+      "option_b": "for",
+      "option_c": "try",
+      "option_d": "class",
+      "correct_answer": "B",
+      "explanation": "Цикл for послідовно перебирає елементи ітерованого об'єкта.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9104,
+    "fields": {
+      "title": "Фізика навколо нас",
+      "description": "Базові поняття механіки, електрики й оптики.",
+      "date": "2026-12-05",
+      "time": "00:15:00",
+      "text": "Фізика",
+      "author": 9004,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-05T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10031,
+    "fields": {
+      "quiz": 9104,
+      "text": "У якій одиниці SI вимірюють силу?",
+      "option_a": "Джоуль",
+      "option_b": "Ват",
+      "option_c": "Ньютон",
+      "option_d": "Паскаль",
+      "correct_answer": "C",
+      "explanation": "Одиниця сили в SI — ньютон.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10032,
+    "fields": {
+      "quiz": 9104,
+      "text": "Яка приблизна швидкість світла у вакуумі?",
+      "option_a": "30 000 км/с",
+      "option_b": "150 000 км/с",
+      "option_c": "300 000 км/с",
+      "option_d": "3 000 000 км/с",
+      "correct_answer": "C",
+      "explanation": "Швидкість світла становить приблизно 300 тисяч км/с.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10033,
+    "fields": {
+      "quiz": 9104,
+      "text": "Який прилад вимірює силу струму?",
+      "option_a": "Вольтметр",
+      "option_b": "Амперметр",
+      "option_c": "Термометр",
+      "option_d": "Барометр",
+      "correct_answer": "B",
+      "explanation": "Силу струму вимірюють амперметром.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10034,
+    "fields": {
+      "quiz": 9104,
+      "text": "Як називається перехід речовини з рідкого стану в газоподібний?",
+      "option_a": "Конденсація",
+      "option_b": "Кристалізація",
+      "option_c": "Плавлення",
+      "option_d": "Пароутворення",
+      "correct_answer": "D",
+      "explanation": "Пароутворення охоплює випаровування та кипіння.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10035,
+    "fields": {
+      "quiz": 9104,
+      "text": "Який колір має найменшу довжину хвилі у видимому спектрі?",
+      "option_a": "Червоний",
+      "option_b": "Жовтий",
+      "option_c": "Зелений",
+      "option_d": "Фіолетовий",
+      "correct_answer": "D",
+      "explanation": "Фіолетове світло має найкоротшу довжину хвилі серед видимих кольорів.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9105,
+    "fields": {
+      "title": "Українська література",
+      "description": "Відомі твори та автори української літератури.",
+      "date": "2026-12-06",
+      "time": "00:15:00",
+      "text": "Література",
+      "author": 9005,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-06T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10041,
+    "fields": {
+      "quiz": 9105,
+      "text": "Хто написав поему «Катерина»?",
+      "option_a": "Іван Франко",
+      "option_b": "Тарас Шевченко",
+      "option_c": "Пантелеймон Куліш",
+      "option_d": "Леся Українка",
+      "correct_answer": "B",
+      "explanation": "«Катерина» — рання поема Тараса Шевченка.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10042,
+    "fields": {
+      "quiz": 9105,
+      "text": "Автором «Лісової пісні» є:",
+      "option_a": "Ольга Кобилянська",
+      "option_b": "Леся Українка",
+      "option_c": "Марко Вовчок",
+      "option_d": "Ліна Костенко",
+      "correct_answer": "B",
+      "explanation": "Драму-феєрію «Лісова пісня» написала Леся Українка.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10043,
+    "fields": {
+      "quiz": 9105,
+      "text": "Який жанр має твір «Тигролови»?",
+      "option_a": "Історична драма",
+      "option_b": "Пригодницький роман",
+      "option_c": "Соціальна поема",
+      "option_d": "Новела",
+      "correct_answer": "B",
+      "explanation": "«Тигролови» Івана Багряного — пригодницький роман.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10044,
+    "fields": {
+      "quiz": 9105,
+      "text": "Хто є автором «Міста»?",
+      "option_a": "Валер'ян Підмогильний",
+      "option_b": "Юрій Яновський",
+      "option_c": "Микола Хвильовий",
+      "option_d": "Остап Вишня",
+      "correct_answer": "A",
+      "explanation": "Роман «Місто» написав Валер'ян Підмогильний.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10045,
+    "fields": {
+      "quiz": 9105,
+      "text": "Хто створив персонажа Енея в українській бурлескній поемі?",
+      "option_a": "Григорій Сковорода",
+      "option_b": "Іван Котляревський",
+      "option_c": "Павло Тичина",
+      "option_d": "Михайло Коцюбинський",
+      "correct_answer": "B",
+      "explanation": "«Енеїду» українською написав Іван Котляревський.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9106,
+    "fields": {
+      "title": "Інформатика та цифрова грамотність",
+      "description": "Файли, мережі, безпека й комп'ютерні поняття.",
+      "date": "2026-12-07",
+      "time": "00:15:00",
+      "text": "Інформатика",
+      "author": 9001,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-07T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10051,
+    "fields": {
+      "quiz": 9106,
+      "text": "Яке розширення зазвичай має файл Python?",
+      "option_a": ".html",
+      "option_b": ".py",
+      "option_c": ".docx",
+      "option_d": ".png",
+      "correct_answer": "B",
+      "explanation": "Файли з кодом Python зазвичай мають розширення .py.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10052,
+    "fields": {
+      "quiz": 9106,
+      "text": "Що означає HTTPS у вебадресі?",
+      "option_a": "Захищене HTTP-з'єднання",
+      "option_b": "Формат зображення",
+      "option_c": "Мова програмування",
+      "option_d": "Тип бази даних",
+      "correct_answer": "A",
+      "explanation": "HTTPS використовує шифрування TLS для захисту з'єднання.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10053,
+    "fields": {
+      "quiz": 9106,
+      "text": "Яка комбінація клавіш копіює виділений текст у Windows?",
+      "option_a": "Ctrl+V",
+      "option_b": "Ctrl+X",
+      "option_c": "Ctrl+C",
+      "option_d": "Ctrl+Z",
+      "correct_answer": "C",
+      "explanation": "Ctrl+C копіює виділений вміст.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10054,
+    "fields": {
+      "quiz": 9106,
+      "text": "Що таке резервна копія?",
+      "option_a": "Тимчасовий файл",
+      "option_b": "Дублікат даних для відновлення",
+      "option_c": "Антивірус",
+      "option_d": "Операційна система",
+      "correct_answer": "B",
+      "explanation": "Резервна копія дає змогу відновити дані після втрати.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10055,
+    "fields": {
+      "quiz": 9106,
+      "text": "Який формат зазвичай використовують для структурованих даних із парами ключ-значення?",
+      "option_a": "MP3",
+      "option_b": "JSON",
+      "option_c": "JPG",
+      "option_d": "EXE",
+      "correct_answer": "B",
+      "explanation": "JSON — текстовий формат обміну структурованими даними.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9107,
+    "fields": {
+      "title": "Біологія людини",
+      "description": "Органи, системи організму та основи клітинної біології.",
+      "date": "2026-12-08",
+      "time": "00:15:00",
+      "text": "Біологія",
+      "author": 9002,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-08T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10061,
+    "fields": {
+      "quiz": 9107,
+      "text": "Який орган перекачує кров?",
+      "option_a": "Легені",
+      "option_b": "Печінка",
+      "option_c": "Серце",
+      "option_d": "Нирки",
+      "correct_answer": "C",
+      "explanation": "Серце забезпечує рух крові судинами.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10062,
+    "fields": {
+      "quiz": 9107,
+      "text": "Де в клітині зберігається основна частина спадкової інформації?",
+      "option_a": "У ядрі",
+      "option_b": "У мембрані",
+      "option_c": "У рибосомах",
+      "option_d": "У вакуолі",
+      "correct_answer": "A",
+      "explanation": "У клітинах еукаріотів основна частина ДНК міститься в ядрі.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10063,
+    "fields": {
+      "quiz": 9107,
+      "text": "Який газ людина поглинає під час дихання?",
+      "option_a": "Азот",
+      "option_b": "Кисень",
+      "option_c": "Вуглекислий газ",
+      "option_d": "Водень",
+      "correct_answer": "B",
+      "explanation": "Для клітинного дихання організм використовує кисень.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10064,
+    "fields": {
+      "quiz": 9107,
+      "text": "Яка система органів відповідає за транспортування крові?",
+      "option_a": "Травна",
+      "option_b": "Нервова",
+      "option_c": "Кровоносна",
+      "option_d": "Опорно-рухова",
+      "correct_answer": "C",
+      "explanation": "Серце й кровоносні судини утворюють кровоносну систему.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10065,
+    "fields": {
+      "quiz": 9107,
+      "text": "Які клітини крові переносять кисень?",
+      "option_a": "Лейкоцити",
+      "option_b": "Тромбоцити",
+      "option_c": "Еритроцити",
+      "option_d": "Нейрони",
+      "correct_answer": "C",
+      "explanation": "Еритроцити містять гемоглобін, який зв'язує кисень.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9108,
+    "fields": {
+      "title": "Математика: обчислення та геометрія",
+      "description": "Арифметика, відсотки, рівняння та геометричні фігури.",
+      "date": "2026-12-09",
+      "time": "00:15:00",
+      "text": "Математика",
+      "author": 9003,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-09T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10071,
+    "fields": {
+      "quiz": 9108,
+      "text": "Скільки буде 15% від 200?",
+      "option_a": "15",
+      "option_b": "20",
+      "option_c": "30",
+      "option_d": "40",
+      "correct_answer": "C",
+      "explanation": "0,15 × 200 = 30.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10072,
+    "fields": {
+      "quiz": 9108,
+      "text": "Розв'яжіть рівняння: 3x = 21.",
+      "option_a": "5",
+      "option_b": "6",
+      "option_c": "7",
+      "option_d": "8",
+      "correct_answer": "C",
+      "explanation": "Поділивши обидві частини на 3, отримаємо x = 7.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10073,
+    "fields": {
+      "quiz": 9108,
+      "text": "Яка сума внутрішніх кутів трикутника?",
+      "option_a": "90°",
+      "option_b": "180°",
+      "option_c": "270°",
+      "option_d": "360°",
+      "correct_answer": "B",
+      "explanation": "Сума внутрішніх кутів будь-якого трикутника дорівнює 180°.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10074,
+    "fields": {
+      "quiz": 9108,
+      "text": "Площа прямокутника зі сторонами 4 см і 7 см дорівнює:",
+      "option_a": "11 см²",
+      "option_b": "22 см²",
+      "option_c": "28 см²",
+      "option_d": "32 см²",
+      "correct_answer": "C",
+      "explanation": "Площа дорівнює добутку сторін: 4 × 7 = 28 см².",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10075,
+    "fields": {
+      "quiz": 9108,
+      "text": "Яке число є простим?",
+      "option_a": "21",
+      "option_b": "27",
+      "option_c": "29",
+      "option_d": "33",
+      "correct_answer": "C",
+      "explanation": "29 має лише два натуральні дільники: 1 і 29.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9109,
+    "fields": {
+      "title": "Всесвітня історія ХХ століття",
+      "description": "Ключові події та процеси світової історії ХХ століття.",
+      "date": "2026-12-10",
+      "time": "00:15:00",
+      "text": "Історія",
+      "author": 9004,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-10T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10081,
+    "fields": {
+      "quiz": 9109,
+      "text": "У якому році завершилася Перша світова війна?",
+      "option_a": "1916",
+      "option_b": "1917",
+      "option_c": "1918",
+      "option_d": "1919",
+      "correct_answer": "C",
+      "explanation": "Бойові дії завершилися перемир'ям 11 листопада 1918 року.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10082,
+    "fields": {
+      "quiz": 9109,
+      "text": "Яка організація була створена 1945 року для підтримання міжнародного миру?",
+      "option_a": "НАТО",
+      "option_b": "Європейський Союз",
+      "option_c": "ООН",
+      "option_d": "Рада Європи",
+      "correct_answer": "C",
+      "explanation": "Організацію Об'єднаних Націй засновано 1945 року.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10083,
+    "fields": {
+      "quiz": 9109,
+      "text": "Коли впала Берлінська стіна?",
+      "option_a": "1985",
+      "option_b": "1987",
+      "option_c": "1989",
+      "option_d": "1991",
+      "correct_answer": "C",
+      "explanation": "Відкриття кордону та падіння Берлінської стіни відбулося 1989 року.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10084,
+    "fields": {
+      "quiz": 9109,
+      "text": "Яка подія стала безпосереднім приводом до початку Першої світової війни?",
+      "option_a": "Напад на Польщу",
+      "option_b": "Вбивство Франца Фердинанда",
+      "option_c": "Революція в Росії",
+      "option_d": "Підписання Версальського договору",
+      "correct_answer": "B",
+      "explanation": "Убивство спадкоємця австро-угорського престолу стало приводом до липневої кризи 1914 року.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10085,
+    "fields": {
+      "quiz": 9109,
+      "text": "У якому році було засновано НАТО?",
+      "option_a": "1945",
+      "option_b": "1947",
+      "option_c": "1949",
+      "option_d": "1955",
+      "correct_answer": "C",
+      "explanation": "Північноатлантичний договір підписали 1949 року.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quiz",
+    "pk": 9110,
+    "fields": {
+      "title": "Екологія та довкілля",
+      "description": "Екосистеми, природні ресурси та відповідальне споживання.",
+      "date": "2026-12-11",
+      "time": "00:15:00",
+      "text": "Екологія",
+      "author": 9005,
+      "participants": [
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "created_at": "2026-12-11T09:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10091,
+    "fields": {
+      "quiz": 9110,
+      "text": "Який газ є одним із головних парникових газів, що утворюється під час спалювання викопного палива?",
+      "option_a": "Кисень",
+      "option_b": "Вуглекислий газ",
+      "option_c": "Гелій",
+      "option_d": "Неон",
+      "correct_answer": "B",
+      "explanation": "Спалювання вугілля, нафти й газу вивільняє CO₂.",
+      "order": 0
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10092,
+    "fields": {
+      "quiz": 9110,
+      "text": "Що означає перероблення відходів?",
+      "option_a": "Спалювання всього сміття",
+      "option_b": "Перетворення використаних матеріалів на нову сировину або продукцію",
+      "option_c": "Захоронення відходів",
+      "option_d": "Змішування всіх матеріалів",
+      "correct_answer": "B",
+      "explanation": "Перероблення дає змогу повторно використовувати матеріали.",
+      "order": 1
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10093,
+    "fields": {
+      "quiz": 9110,
+      "text": "Який ресурс є відновлюваним?",
+      "option_a": "Кам'яне вугілля",
+      "option_b": "Нафта",
+      "option_c": "Сонячна енергія",
+      "option_d": "Природний газ",
+      "correct_answer": "C",
+      "explanation": "Сонячне випромінювання постійно надходить від Сонця.",
+      "order": 2
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10094,
+    "fields": {
+      "quiz": 9110,
+      "text": "Як називається різноманіття живих організмів на Землі?",
+      "option_a": "Біомаса",
+      "option_b": "Біорізноманіття",
+      "option_c": "Урбанізація",
+      "option_d": "Меліорація",
+      "correct_answer": "B",
+      "explanation": "Біорізноманіття охоплює різноманіття видів, генів та екосистем.",
+      "order": 3
+    }
+  },
+  {
+    "model": "Quiz.quizquestion",
+    "pk": 10095,
+    "fields": {
+      "quiz": 9110,
+      "text": "Яка дія допомагає зменшити використання одноразового пластику?",
+      "option_a": "Використовувати багаторазову торбинку",
+      "option_b": "Купувати більше одноразових пакетів",
+      "option_c": "Залишати пластикові речі на природі",
+      "option_d": "Спалювати пластик удома",
+      "correct_answer": "A",
+      "explanation": "Багаторазова торбинка зменшує потребу в одноразових пакетах.",
+      "order": 4
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11001,
+    "fields": {
+      "quiz": 9101,
+      "user": 9002,
+      "score": 5,
+      "total": 5,
+      "submitted_at": "2026-12-02T11:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11002,
+    "fields": {
+      "quiz": 9102,
+      "user": 9003,
+      "score": 3,
+      "total": 5,
+      "submitted_at": "2026-12-03T12:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11003,
+    "fields": {
+      "quiz": 9103,
+      "user": 9004,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-04T13:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11004,
+    "fields": {
+      "quiz": 9104,
+      "user": 9005,
+      "score": 2,
+      "total": 5,
+      "submitted_at": "2026-12-05T14:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11005,
+    "fields": {
+      "quiz": 9105,
+      "user": 9001,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-06T15:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11006,
+    "fields": {
+      "quiz": 9106,
+      "user": 9002,
+      "score": 5,
+      "total": 5,
+      "submitted_at": "2026-12-07T16:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11007,
+    "fields": {
+      "quiz": 9107,
+      "user": 9003,
+      "score": 3,
+      "total": 5,
+      "submitted_at": "2026-12-08T17:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11008,
+    "fields": {
+      "quiz": 9108,
+      "user": 9004,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-09T10:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11009,
+    "fields": {
+      "quiz": 9109,
+      "user": 9005,
+      "score": 2,
+      "total": 5,
+      "submitted_at": "2026-12-10T11:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11010,
+    "fields": {
+      "quiz": 9110,
+      "user": 9001,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-11T12:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11011,
+    "fields": {
+      "quiz": 9101,
+      "user": 9002,
+      "score": 5,
+      "total": 5,
+      "submitted_at": "2026-12-12T13:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11012,
+    "fields": {
+      "quiz": 9102,
+      "user": 9003,
+      "score": 3,
+      "total": 5,
+      "submitted_at": "2026-12-13T14:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11013,
+    "fields": {
+      "quiz": 9103,
+      "user": 9004,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-14T15:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11014,
+    "fields": {
+      "quiz": 9104,
+      "user": 9005,
+      "score": 2,
+      "total": 5,
+      "submitted_at": "2026-12-15T16:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.quizattempt",
+    "pk": 11015,
+    "fields": {
+      "quiz": 9105,
+      "user": 9001,
+      "score": 4,
+      "total": 5,
+      "submitted_at": "2026-12-16T17:30:00Z"
+    }
+  },
+  {
+    "model": "Quiz.userprofile",
+    "pk": 12002,
+    "fields": {
+      "user": 9002,
+      "nickname": "МаріяК",
+      "first_name": "Марія",
+      "date_of_birth": "2008-04-12"
+    }
+  },
+  {
+    "model": "Quiz.userprofile",
+    "pk": 12003,
+    "fields": {
+      "user": 9003,
+      "nickname": "Андрій_S",
+      "first_name": "Андрій",
+      "date_of_birth": "2007-09-03"
+    }
+  },
+  {
+    "model": "Quiz.userprofile",
+    "pk": 12004,
+    "fields": {
+      "user": 9004,
+      "nickname": "SofiaM",
+      "first_name": "Софія",
+      "date_of_birth": "2008-01-25"
+    }
+  },
+  {
+    "model": "Quiz.userprofile",
+    "pk": 12005,
+    "fields": {
+      "user": 9005,
+      "nickname": "DanyloB",
+      "first_name": "Данило",
+      "date_of_birth": "2007-11-17"
+    }
+  },
+  {
+    "model": "Quiz.profile",
+    "pk": 13001,
+    "fields": {
+      "avatar": "",
+      "bio": "Адміністратор навчального простору.",
+      "country": "Україна",
+      "user": 9001
+    }
+  },
+  {
+    "model": "Quiz.profile",
+    "pk": 13002,
+    "fields": {
+      "avatar": "",
+      "bio": "Цікавлюся історією та літературою.",
+      "country": "Україна",
+      "user": 9002
+    }
+  },
+  {
+    "model": "Quiz.profile",
+    "pk": 13003,
+    "fields": {
+      "avatar": "",
+      "bio": "Вивчаю програмування й точні науки.",
+      "country": "Україна",
+      "user": 9003
+    }
+  },
+  {
+    "model": "Quiz.profile",
+    "pk": 13004,
+    "fields": {
+      "avatar": "",
+      "bio": "Люблю географію та біологію.",
+      "country": "Україна",
+      "user": 9004
+    }
+  },
+  {
+    "model": "Quiz.profile",
+    "pk": 13005,
+    "fields": {
+      "avatar": "",
+      "bio": "Цікавлюся технологіями й екологією.",
+      "country": "Україна",
+      "user": 9005
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14001,
+    "fields": {
+      "post": 9101
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14002,
+    "fields": {
+      "post": 9102
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14003,
+    "fields": {
+      "post": 9103
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14004,
+    "fields": {
+      "post": 9104
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14005,
+    "fields": {
+      "post": 9105
+    }
+  },
+  {
+    "model": "Quiz.like",
+    "pk": 14006,
+    "fields": {
+      "post": 9106
+    }
+  }
+]
